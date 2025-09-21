@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flor Amarilla Mágica</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background: linear-gradient(to top, #00d4ff, #000);
+  min-height:100vh;
+  display:flex; align-items:flex-end; justify-content:center; overflow:hidden;
+  font-family:Arial, sans-serif;
+}
+h1 {
+  position:absolute; top:20px; width:100%; text-align:center;
+  color:#fff; text-shadow:1px 1px 5px #000; font-size:28px;
+}
+
+/* Flor */
+.flower_wrapper {
+  position:absolute; left:50%; bottom:20px; transform:translateX(-50%);
+  z-index:5; animation: flowerGlow 2s ease-in-out infinite alternate;
+}
+@keyframes flowerGlow { 0% { box-shadow:0 0 20px #ffeb3b; } 100% { box-shadow:0 0 40px #ffbb00; } }
+
+.flower_stem { width:20px; height:400px; background:linear-gradient(to left top, #82ff86 20%, #144425, #104e1c); border-radius:20px; }
+.flower_center { position:absolute; top:-93px; left:50%; transform:translateX(-50%); width:150px; height:150px;
+  border-radius:50%; background: radial-gradient(circle, #000, #ff5e00); z-index:5;
+  opacity:0; animation: open-flower-center 1s ease-out forwards; animation-delay:1s; }
+
+.flower_petal { position:absolute; width:70px; height:140px; background: radial-gradient(circle, #ff5e00, #ffbb00);
+  clip-path: ellipse(35% 50% at 50% 50%); top:-40%; left:50%; transform-origin:center bottom; opacity:0; animation: open-flower-petal 1s ease-out forwards; }
+.flower_petal-1 { --rotate:0deg; animation-delay:1.2s; }
+.flower_petal-2 { --rotate:30deg; animation-delay:1.25s; }
+.flower_petal-3 { --rotate:60deg; animation-delay:1.3s; }
+.flower_petal-4 { --rotate:90deg; animation-delay:1.35s; }
+.flower_petal-5 { --rotate:120deg; animation-delay:1.4s; }
+.flower_petal-6 { --rotate:150deg; animation-delay:1.45s; }
+.flower_petal-7 { --rotate:180deg; animation-delay:1.5s; }
+.flower_petal-8 { --rotate:210deg; animation-delay:1.55s; }
+.flower_petal-9 { --rotate:240deg; animation-delay:1.6s; }
+.flower_petal-10 { --rotate:270deg; animation-delay:1.65s; }
+.flower_petal-11 { --rotate:300deg; animation-delay:1.7s; }
+.flower_petal-12 { --rotate:330deg; animation-delay:1.75s; }
+
+.flower_leaf { position:absolute; width:70px; height:120px; background: radial-gradient(circle, #82ff86, #104e1c);
+  border-radius:100px 20px 100px 20px; transform-origin:center bottom; }
+.flower_leaf-1 { left:60%; bottom:150px; transform:translateX(-45%) rotate(80deg); }
+.flower_leaf-2 { left:60%; bottom:200px; transform:translateX(-55%) rotate(-80deg); }
+
+@keyframes open-flower-petal { 0% { transform: translateX(-50%) translateY(50px) rotate(0deg); opacity:0; } 50% { opacity:1; } 100% { transform: translateX(-50%) translateY(0) rotate(var(--rotate)); opacity:1; } }
+@keyframes open-flower-center { 0% { transform: translateX(-50%) scale(0); opacity:0; } 100% { transform: translateX(-50%) scale(1); opacity:1; } }
+
+/* Globos flotando suavemente */
+.globos { position:absolute; width:100%; height:100%; pointer-events:none; top:0; z-index:10; }
+.globo {
+  position:absolute; padding:10px 20px; background:#ffeb3b; color:#444;
+  border-radius:20px; font-weight:bold; text-shadow:1px 1px 5px #fff;
+  opacity:0; font-size:16px; white-space:nowrap;
+  animation: floatForever 10s linear infinite;
+}
+@keyframes floatForever {
+  0% { transform: translateY(0); opacity:0; }
+  20% { opacity:1; }
+  50% { transform: translateY(-50px); }
+  100% { transform: translateY(-100px); }
+}
+
+/* Botón */
+.flower-btn { padding:15px 30px; font-size:18px; font-weight:600;
+  color:#fff; background: linear-gradient(45deg,#ffbb00,#ff5e00);
+  border:none; border-radius:50px; cursor:pointer; box-shadow:0 8px 15px rgba(0,0,0,0.3);
+  transition:all 0.3s ease; position:relative; z-index:999; margin:40px 0; }
+.flower-btn:hover { transform:translateY(-3px); box-shadow:0 12px 20px rgba(0,0,0,0.4); }
+
+/* Fuegos artificiales */
+.firework {
+  position:absolute; width:6px; height:6px; border-radius:50%; opacity:0;
+  pointer-events:none; animation: explode 1.2s forwards;
+}
+@keyframes explode {
+  0% { transform:translate(0,0) scale(1); opacity:1; }
+  100% { transform:translate(var(--x),var(--y)) scale(0); opacity:0; }
+}
+</style>
+</head>
+<body>
+
+<audio id="id_audio" src="fonseca-como-enamoraban-antes-video-oficial-fonseca.mp3"></audio>
+<h1>🌻 Eres mi sol todos los días 🌻</h1>
+
+<div class="sunflower">
+  <div class="flower_wrapper">
+    <div class="flower_stem"></div>
+    <div class="flower_center"></div>
+    <div class="flower_petal flower_petal-1"></div>
+    <div class="flower_petal flower_petal-2"></div>
+    <div class="flower_petal flower_petal-3"></div>
+    <div class="flower_petal flower_petal-4"></div>
+    <div class="flower_petal flower_petal-5"></div>
+    <div class="flower_petal flower_petal-6"></div>
+    <div class="flower_petal flower_petal-7"></div>
+    <div class="flower_petal flower_petal-8"></div>
+    <div class="flower_petal flower_petal-9"></div>
+    <div class="flower_petal flower_petal-10"></div>
+    <div class="flower_petal flower_petal-11"></div>
+    <div class="flower_petal flower_petal-12"></div>
+    <div class="flower_leaf flower_leaf-1"></div>
+    <div class="flower_leaf flower_leaf-2"></div>
+  </div>
+</div>
+
+<div class="globos" id="globos"></div>
+<button class="flower-btn">CLICK AQUI</button>
+
+<script>
+const audio = document.getElementById("id_audio");
+const globosContainer = document.getElementById("globos");
+const mensajes = [
+  "💛 Te adoro 💛","🌞 Mi alegría 🌞","✨ Gracias por existir ✨",
+  "💕 Siempre contigo 💕","😊 Tu sonrisa ilumina mi día 😊",
+  "🌼 Eres mi lugar feliz 🌼","💖 Cada día te amo más 💖"
+];
+
+// Crear partículas de fuegos artificiales
+function createFirework(x,y){
+  for(let i=0;i<12;i++){
+    const fw = document.createElement("div");
+    fw.className="firework";
+    const angle=Math.random()*2*Math.PI;
+    const distance=50+Math.random()*50;
+    fw.style.setProperty('--x',Math.cos(angle)*distance+'px');
+    fw.style.setProperty('--y',Math.sin(angle)*distance+'px');
+    fw.style.background=['#ff0','#f0f','#0ff','#fff','#f90','#f09'][Math.floor(Math.random()*6)];
+    fw.style.left=x+'px'; fw.style.top=y+'px';
+    document.body.appendChild(fw);
+    setTimeout(()=>fw.remove(),1200);
+  }
+}
+
+// Mostrar globos con animación
+function showMessages(){
+  globosContainer.innerHTML="";
+  mensajes.forEach((msg,i)=>{
+    setTimeout(()=>{
+      const topPos = 250 + i*60;
+
+      const divLeft = document.createElement("div");
+      divLeft.className="globo"; divLeft.textContent=msg;
+      divLeft.style.left="10%";
+      divLeft.style.top=topPos+"px";
+      globosContainer.appendChild(divLeft);
+
+      const divRight = document.createElement("div");
+      divRight.className="globo"; divRight.textContent=msg;
+      divRight.style.right="10%";
+      divRight.style.top=topPos+"px";
+      globosContainer.appendChild(divRight);
+    }, i*800);
+  });
+}
+
+document.querySelector(".flower-btn").onclick=()=>{
+  audio.play(); audio.volume=0.5;
+  showMessages();
+
+  // Fuegos artificiales continuos alrededor de la flor y globos
+  setInterval(()=>{
+    const flowerCenter = document.querySelector(".flower_center").getBoundingClientRect();
+    createFirework(flowerCenter.left + flowerCenter.width/2, flowerCenter.top + flowerCenter.height/2);
+
+    const globos = document.querySelectorAll(".globo");
+    globos.forEach(g=>{
+      const rect = g.getBoundingClientRect();
+      createFirework(rect.left + rect.width/2, rect.top + rect.height/2);
+    });
+  },500);
+}
+</script>
+</body>
+</html>
